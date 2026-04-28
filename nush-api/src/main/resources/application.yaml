@@ -1,3 +1,35 @@
 spring:
   application:
     name: nush-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nush
+    username: postgres
+    password: '12345'
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+logging:
+  file:
+    name: logs/app-service.log
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# JWT üçün xüsusi tənzimləmələr
+jwt:
+  token:
+    validity: 18000
+    prefix: Bearer
+  signing:
+    key: "4352345324532453245324532453245342532453453425345324"
+  authorities:
+    key: roles
+  header:
+    string: Authorization
