@@ -22,10 +22,15 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false) //
     private String name;
+    private String description;
 
-    @Column(precision = 10, scale = 2)
+
+    @Column(precision = 10, scale = 2, nullable = false) //
     private BigDecimal price;
+
+    @Column(nullable = false) //
     private Integer quantity;
     private String photoUrl;
 
