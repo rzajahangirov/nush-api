@@ -6,8 +6,10 @@ import az.nush.dtos.product.ProductUpdateDto;
 import az.nush.exceptions.ResourceNotFoundException;
 import az.nush.models.Category;
 import az.nush.models.Product;
+import az.nush.models.Seller;
 import az.nush.repositories.CategoryRepository;
 import az.nush.repositories.ProductRepository;
+import az.nush.repositories.SellerRepository;
 import az.nush.services.ProductService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -28,6 +30,7 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepo;
     private final CategoryRepository categoryRepo;
     private final ModelMapper modelMapper;
+    private final SellerRepository sellerRepo;
     @Qualifier("updateMapper")
     private final ModelMapper updateModelMapper;
 
@@ -53,6 +56,12 @@ public class ProductServiceImpl implements ProductService {
                             }
                     );
             product.setCategory(category);
+            Seller seller = sellerRepo.findById(productCreateDto.getSellerId())
+                    .orElseThrow(() -> {
+                        log.error("createProduct, seller finding");
+                        return new ResourceNotFoundException("Seller", "id", productCreateDto.getSellerId());
+                    });
+            product.setSeller(seller);
 
         return modelMapper.map( productRepo.save(product), ProductResponseDto.class);
     }

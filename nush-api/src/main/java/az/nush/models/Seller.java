@@ -15,12 +15,13 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "sellers")
-public class Seller extends User {
+public class Seller {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    //generated silindi @MapsId istifade olunur
     private Long id;
 
     @OneToOne(fetch = FetchType.LAZY)
+    @MapsId
     @JoinColumn(name = "user_id")
     private User user;
 
@@ -30,4 +31,15 @@ public class Seller extends User {
     private List<Product> products = new ArrayList<>();
 
     private String location;
+
+    //delegations
+    public String getName() {
+        return user.getName();
+    }
+    public String getEmail() {
+        return user.getEmail();
+    }
+    public String getSurname() {
+        return user.getSurname();
+    }
 }
