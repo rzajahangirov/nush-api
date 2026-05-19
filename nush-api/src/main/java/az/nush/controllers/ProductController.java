@@ -57,14 +57,14 @@ public class ProductController {
 
     @GetMapping("/rating")
     public ResponseEntity<Page<ProductResponseDto>> getByRating(@RequestParam @DecimalMin("1.0") @DecimalMax("5.0") Double min,
-                                                                @RequestParam Double max,
+                                                                @RequestParam @DecimalMin("1.0") @DecimalMax("5.0") Double max,
                                                                 @PageableDefault(size = 10) Pageable pageable) {
         return ResponseEntity.ok(productService.findByRatingBetweenAndIsActiveTrue(min, max, pageable));
     }
 
     @GetMapping("/price")
-    public ResponseEntity<Page<ProductResponseDto>> getByPrice(@RequestParam BigDecimal min,
-                                                               @RequestParam BigDecimal max,
+    public ResponseEntity<Page<ProductResponseDto>> getByPrice(@RequestParam @DecimalMin("0") BigDecimal min,
+                                                               @RequestParam @DecimalMin("0") BigDecimal max,
                                                                @PageableDefault(size = 10) Pageable pageable) {
         return ResponseEntity.ok(productService.findByPriceBetweenAndIsActiveTrue(min, max, pageable));
     }
